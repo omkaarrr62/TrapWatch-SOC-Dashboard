@@ -1,0 +1,17 @@
+services:
+  cowrie:
+    image: cowrie/cowrie:latest
+    container_name: trapwatch-cowrie
+    restart: "no"
+    ports:
+      # Local test only: this is NOT exposed to the internet.
+      - "127.0.0.1:2222:2222"
+    volumes:
+      - cowrie-var:/cowrie/cowrie-git/var
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  cowrie-var:
