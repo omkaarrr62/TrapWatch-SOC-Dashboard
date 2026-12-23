@@ -1,0 +1,41 @@
+<!-- TrapWatch custom rules for Cowrie honeypot events -->
+<group name="trapwatch,cowrie,">
+
+  <rule id="100100" level="3">
+    <decoded_as>json</decoded_as>
+    <field name="eventid">cowrie\.session\.connect</field>
+    <description>TrapWatch: New connection to honeypot</description>
+    <group>honeypot_connection,</group>
+  </rule>
+
+  <rule id="100101" level="6">
+    <decoded_as>json</decoded_as>
+    <field name="eventid">cowrie\.login\.failed</field>
+    <description>TrapWatch: Failed login attempt on honeypot</description>
+    <group>authentication_failed,honeypot_login,</group>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+  </rule>
+
+  <rule id="100102" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="eventid">cowrie\.login\.success</field>
+    <description>TrapWatch: Successful login on honeypot</description>
+    <group>authentication_success,honeypot_login,</group>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+  </rule>
+
+  <rule id="100103" level="8">
+    <decoded_as>json</decoded_as>
+    <field name="eventid">cowrie\.command\.input</field>
+    <description>TrapWatch: Command executed on honeypot</description>
+    <group>honeypot_command,</group>
+    <mitre>
+      <id>T1059</id>
+    </mitre>
+  </rule>
+
+</group>

@@ -1,0 +1,12 @@
+# TrapWatch integration: give the Wazuh manager read-only access
+# to the Cowrie honeypot log volume and load TrapWatch alert rules.
+services:
+  wazuh.manager:
+    volumes:
+      - trapwatch_cowrie_var:/var/log/cowrie:ro
+      - ./config/trapwatch/local_rules.xml:/var/ossec/etc/rules/local_rules.xml:ro
+
+volumes:
+  trapwatch_cowrie_var:
+    external: true
+    name: trapwatch_cowrie-var
