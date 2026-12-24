@@ -38,4 +38,14 @@
     </mitre>
   </rule>
 
+
+  <rule id="100104" level="12" frequency="5" timeframe="120">
+    <if_matched_sid>100101</if_matched_sid>
+    <same_source_ip />
+    <description>TrapWatch: Possible brute-force attack on honeypot</description>
+    <group>trapwatch,brute_force,</group>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+  </rule>
 </group>

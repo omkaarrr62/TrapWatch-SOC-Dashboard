@@ -36,6 +36,7 @@ Small organizations often do not know who is attacking their servers, what usern
 - [x] Telegram alerts for high-severity Wazuh events
 - [ ] Cloud deployment on an isolated server
 - [x] AI incident summary in English and Marathi
+- [x] Brute-force detection: 5 failed logins in 2 minutes triggers a level 12 alert
 
 ## Verified result
 
@@ -50,6 +51,8 @@ A later local test verified the full alert chain: a successful honeypot login ge
 TrapWatch can also generate an English and Marathi incident summary from the latest high-severity alert, including severity, username, source IP, command, MITRE ATT&CK mapping, and recommended action. See [`trapwatch-ai-summary.py`](trapwatch-ai-summary.py).
 
 A lightweight custom SOC dashboard summarizes total and high-severity alerts, source IPs, targeted usernames, commands, severity, and recent activity from Wazuh. See [`trapwatch-dashboard.py`](trapwatch-dashboard.py).
+
+TrapWatch also detects possible brute-force activity: 5 failed honeypot logins from the same source IP within 2 minutes generate a level 12 Wazuh alert mapped to MITRE ATT&CK T1110. See [`trapwatch-bruteforce-setup.py`](trapwatch-bruteforce-setup.py) and [`trapwatch-bruteforce-test.sh`](trapwatch-bruteforce-test.sh).
 
 ## Run locally (test only)
 
