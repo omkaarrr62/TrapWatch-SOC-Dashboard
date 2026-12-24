@@ -20,7 +20,7 @@ Small organizations often do not know who is attacking their servers, what usern
 - Docker
 - Cowrie SSH Honeypot
 - Wazuh SIEM
-- Grafana Dashboard (planned)
+- Lightweight custom SOC dashboard
 - Telegram Alerts
 - Python for log analysis
 
@@ -32,7 +32,7 @@ Small organizations often do not know who is attacking their servers, what usern
 - [x] Verified login and commands in Cowrie logs
 - [x] Wazuh SIEM integration with custom TrapWatch alert rules
 - [x] Verified connection, successful-login, and command alerts in the Wazuh dashboard
-- [ ] Grafana dashboard
+- [x] Lightweight custom SOC dashboard
 - [x] Telegram alerts for high-severity Wazuh events
 - [ ] Cloud deployment on an isolated server
 - [x] AI incident summary in English and Marathi
@@ -48,6 +48,8 @@ Custom Wazuh rules are available in [`local_rules.xml`](local_rules.xml), and th
 A later local test verified the full alert chain: a successful honeypot login generated a level 10 Wazuh alert, which was delivered to Telegram in real time. The alert sender is available in [`trapwatch-telegram-alerts.py`](trapwatch-telegram-alerts.py). Bot credentials are kept in a private local config file and are not stored in this repository.
 
 TrapWatch can also generate an English and Marathi incident summary from the latest high-severity alert, including severity, username, source IP, command, MITRE ATT&CK mapping, and recommended action. See [`trapwatch-ai-summary.py`](trapwatch-ai-summary.py).
+
+A lightweight custom SOC dashboard summarizes total and high-severity alerts, source IPs, targeted usernames, commands, severity, and recent activity from Wazuh. See [`trapwatch-dashboard.py`](trapwatch-dashboard.py).
 
 ## Run locally (test only)
 
