@@ -3,9 +3,11 @@
 TrapWatch is a cyber security project that uses a honeypot to capture attack attempts, analyzes the logs, and presents them in a SOC-style dashboard with alerts.
 
 ## Problem
+
 Small organizations often do not know who is attacking their servers, what usernames attackers try, or which commands they run after login. TrapWatch records this activity safely in an isolated fake server so it can be analyzed without risking a real system.
 
 ## How it works
+
 1. **Cowrie honeypot** runs as a fake SSH server inside Docker.
 2. Attackers try to log in and run commands, believing it is a real server.
 3. Every login attempt and command is recorded in logs.
@@ -14,14 +16,16 @@ Small organizations often do not know who is attacking their servers, what usern
 6. High-severity activity triggers an alert.
 
 ## Tech stack
+
 - Docker
 - Cowrie SSH Honeypot
 - Wazuh SIEM
 - Grafana Dashboard (planned)
-- Telegram Alerts (planned)
+- Telegram Alerts
 - Python for log analysis
 
 ## Progress
+
 - [x] Docker setup on Mac
 - [x] Cowrie honeypot running locally
 - [x] Test login as `root` into the fake server
@@ -29,7 +33,7 @@ Small organizations often do not know who is attacking their servers, what usern
 - [x] Wazuh SIEM integration with custom TrapWatch alert rules
 - [x] Verified connection, successful-login, and command alerts in the Wazuh dashboard
 - [ ] Grafana dashboard
-- [ ] Telegram alerts
+- [x] Telegram alerts for high-severity Wazuh events
 - [ ] Cloud deployment on an isolated server
 - [ ] AI incident summary in English and Marathi
 
@@ -41,7 +45,10 @@ A local test attack generated 5 Wazuh alerts: a new honeypot connection, a succe
 
 Custom Wazuh rules are available in [`local_rules.xml`](local_rules.xml), and the local integration setup is available in [`trapwatch-wazuh-setup.py`](trapwatch-wazuh-setup.py).
 
+A later local test verified the full alert chain: a successful honeypot login generated a level 10 Wazuh alert, which was delivered to Telegram in real time. The alert sender is available in [`trapwatch-telegram-alerts.py`](trapwatch-telegram-alerts.py). Bot credentials are kept in a private local config file and are not stored in this repository.
+
 ## Run locally (test only)
+
 ```bash
 docker compose up -d
 docker ps
@@ -50,9 +57,11 @@ docker logs trapwatch-cowrie --tail 50
 ```
 
 ## Safety
+
 - The local setup is bound to `127.0.0.1` and is not exposed to the internet.
 - The live honeypot will run only on an isolated cloud server with no personal or production data.
 - No real passwords or secret keys are stored in this repository.
 
 ## Author
-Mike — MCA in Cyber Security (Final Year)
+
+omkar — MCA in Cyber Security (Final Year)
