@@ -35,7 +35,7 @@ Small organizations often do not know who is attacking their servers, what usern
 - [ ] Grafana dashboard
 - [x] Telegram alerts for high-severity Wazuh events
 - [ ] Cloud deployment on an isolated server
-- [ ] AI incident summary in English and Marathi
+- [x] AI incident summary in English and Marathi
 
 ## Verified result
 
@@ -46,6 +46,8 @@ A local test attack generated 5 Wazuh alerts: a new honeypot connection, a succe
 Custom Wazuh rules are available in [`local_rules.xml`](local_rules.xml), and the local integration setup is available in [`trapwatch-wazuh-setup.py`](trapwatch-wazuh-setup.py).
 
 A later local test verified the full alert chain: a successful honeypot login generated a level 10 Wazuh alert, which was delivered to Telegram in real time. The alert sender is available in [`trapwatch-telegram-alerts.py`](trapwatch-telegram-alerts.py). Bot credentials are kept in a private local config file and are not stored in this repository.
+
+TrapWatch can also generate an English and Marathi incident summary from the latest high-severity alert, including severity, username, source IP, command, MITRE ATT&CK mapping, and recommended action. See [`trapwatch-ai-summary.py`](trapwatch-ai-summary.py).
 
 ## Run locally (test only)
 
