@@ -37,9 +37,9 @@ Small organizations often do not know who is attacking their servers, what usern
 
 A local test attack generated 5 Wazuh alerts: a new honeypot connection, a successful `root` login at level 10, and 3 command-execution alerts at level 8.
 
-![TrapWatch alerts in the Wazuh dashboard](screenshots/wazuh-trapwatch-alerts.png)
+![TrapWatch alerts in the Wazuh dashboard](wazuh-trapwatch-alerts.png)
 
-Custom Wazuh rules and the local integration setup are available in the [`wazuh`](wazuh/) folder.
+Custom Wazuh rules are available in [`local_rules.xml`](local_rules.xml), and the local integration setup is available in [`trapwatch-wazuh-setup.py`](trapwatch-wazuh-setup.py).
 
 ## Run locally (test only)
 ```bash
