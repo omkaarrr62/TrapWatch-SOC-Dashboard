@@ -20,7 +20,8 @@ Small organizations often do not know who is attacking their servers, what usern
 - Docker
 - Cowrie SSH Honeypot
 - Wazuh SIEM
-- Lightweight custom SOC dashboard
+- Professional custom SOC dashboard
+- Investigation case file with SHA-256 evidence hash
 - Telegram Alerts
 - Python for log analysis
 
@@ -32,7 +33,8 @@ Small organizations often do not know who is attacking their servers, what usern
 - [x] Verified login and commands in Cowrie logs
 - [x] Wazuh SIEM integration with custom TrapWatch alert rules
 - [x] Verified connection, successful-login, and command alerts in the Wazuh dashboard
-- [x] Lightweight custom SOC dashboard
+- [x] Professional custom SOC dashboard with risk level, severity distribution, MITRE ATT&CK mapping, targeted usernames, source IPs, and commands
+- [x] Investigation case file with alert timeline, analyst conclusion, recommended action, and SHA-256 evidence hash
 - [x] Telegram alerts for high-severity Wazuh events
 - [ ] Cloud deployment on an isolated server
 - [x] AI incident summary in English and Marathi
@@ -50,7 +52,9 @@ A later local test verified the full alert chain: a successful honeypot login ge
 
 TrapWatch can also generate an English and Marathi incident summary from the latest high-severity alert, including severity, username, source IP, command, MITRE ATT&CK mapping, and recommended action. See [`trapwatch-ai-summary.py`](trapwatch-ai-summary.py).
 
-A lightweight custom SOC dashboard summarizes total and high-severity alerts, source IPs, targeted usernames, commands, severity, and recent activity from Wazuh. See [`trapwatch-dashboard.py`](trapwatch-dashboard.py).
+A professional custom SOC dashboard summarizes total, high-severity, and critical alerts, successful and failed logins, brute-force detections, risk level, severity distribution, source IPs, targeted usernames, commands, MITRE ATT&CK techniques, and recent activity from Wazuh. See [`trapwatch-dashboard-pro.py`](trapwatch-dashboard-pro.py). The earlier lightweight version is available in [`trapwatch-dashboard.py`](trapwatch-dashboard.py).
+
+TrapWatch can also generate an investigation case file from recent alerts, including a timeline, key findings, analyst conclusion, recommended action, and a SHA-256 hash of the alert evidence to help detect later modification. See [`trapwatch-case-file.py`](trapwatch-case-file.py).
 
 TrapWatch also detects possible brute-force activity: 5 failed honeypot logins from the same source IP within 2 minutes generate a level 12 Wazuh alert mapped to MITRE ATT&CK T1110. See [`trapwatch-bruteforce-setup.py`](trapwatch-bruteforce-setup.py) and [`trapwatch-bruteforce-test.sh`](trapwatch-bruteforce-test.sh).
 
