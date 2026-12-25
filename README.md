@@ -54,6 +54,8 @@ TrapWatch can also generate an English and Marathi incident summary from the lat
 
 A professional custom SOC dashboard summarizes total, high-severity, and critical alerts, successful and failed logins, brute-force detections, risk level, severity distribution, source IPs, targeted usernames, commands, MITRE ATT&CK techniques, and recent activity from Wazuh. See [`trapwatch-dashboard-pro.py`](trapwatch-dashboard-pro.py). The earlier lightweight version is available in [`trapwatch-dashboard.py`](trapwatch-dashboard.py).
 
+![TrapWatch professional SOC dashboard](trapwatch-professional-dashboard.png)
+
 TrapWatch can also generate an investigation case file from recent alerts, including a timeline, key findings, analyst conclusion, recommended action, and a SHA-256 hash of the alert evidence to help detect later modification. See [`trapwatch-case-file.py`](trapwatch-case-file.py).
 
 TrapWatch also detects possible brute-force activity: 5 failed honeypot logins from the same source IP within 2 minutes generate a level 12 Wazuh alert mapped to MITRE ATT&CK T1110. See [`trapwatch-bruteforce-setup.py`](trapwatch-bruteforce-setup.py) and [`trapwatch-bruteforce-test.sh`](trapwatch-bruteforce-test.sh).
